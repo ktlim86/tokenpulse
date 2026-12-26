@@ -7,7 +7,12 @@
     "src/config/load.ts",
     "src/adapters/types.ts",
     "src/adapters/registry.ts",
-    "src/privacy/redact.ts"
+    "src/privacy/redact.ts",
+    "src/ingest/apply.ts",
+    "src/adapters/payload.ts",
+    "src/adapters/grok_build.ts",
+    "src/adapters/claude_code.ts",
+    "src/tokens/normalize.ts"
   ],
   "project": ["src/**/*.ts"],
   "ignoreDependencies": ["@modelcontextprotocol/sdk", "tsx"]

@@ -2,7 +2,7 @@
 story_id: story_0008
 prd_ref: prd_0001
 title: Exact and estimated token fields
-status: draft
+status: completed
 story_points: 3
 depends_on:
   - story_0004
@@ -19,17 +19,17 @@ As the owner, I need exact provider counts kept separate from estimates, so that
 
 ### Happy cases
 
-- [ ] When an exact field is present, the matching `est_*` field stays `NULL`.
-- [ ] `reasoning_source` is `exact` only when a provider reasoning or thinking count is present.
+- [x] When an exact field is present, the matching `est_*` field stays `NULL`.
+- [x] `reasoning_source` is `exact` only when a provider reasoning or thinking count is present.
 
 ### Unhappy cases
 
-- [ ] With no tokenizer measurement, estimates stay `NULL`.
-- [ ] A negative token count is rejected.
+- [x] With no tokenizer measurement, estimates stay `NULL`.
+- [x] A negative token count is rejected.
 
 ### Safeguarding fail points
 
-- [ ] Estimation never reads stored prompt text, because prompt text is never stored.
+- [x] Estimation never reads stored prompt text, because prompt text is never stored.
 
 ## Outputs and owned paths
 
@@ -44,7 +44,7 @@ As the owner, I need exact provider counts kept separate from estimates, so that
 
 ## Completion duration tracking
 
-- started_at:
-- completed_at:
-- actual_duration:
-- actual_vs_estimated:
+- started_at: 2026-12-26T05:17:52Z
+- completed_at: 2026-12-26T05:18:03Z
+- actual_duration: PT11S
+- actual_vs_estimated: 3 story points; measured PT11S

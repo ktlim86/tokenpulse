@@ -2,7 +2,7 @@
 story_id: story_0007
 prd_ref: prd_0001
 title: Claude Code adapter
-status: draft
+status: completed
 story_points: 8
 depends_on:
   - story_0003
@@ -20,21 +20,21 @@ As the owner, I need Claude Code hooks, OpenTelemetry, and transcripts parsed in
 
 ### Happy cases
 
-- [ ] A documented Claude `SubagentStart` hook becomes a `subagent_start` event.
-- [ ] A documented `claude_code.api_request` record stores exact input, output, cache read, and cache creation tokens.
-- [ ] A documented Claude MCP tool result becomes an `mcp_call` with server and tool names when present, and with payload text discarded.
-- [ ] A documented Claude skill activation becomes a `skill_usage` with skill name only.
-- [ ] When a documented tools list exposes an MCP schema, `schema_overhead_tokens` is stored and the schema text is discarded.
+- [x] A documented Claude `SubagentStart` hook becomes a `subagent_start` event.
+- [x] A documented `claude_code.api_request` record stores exact input, output, cache read, and cache creation tokens.
+- [x] A documented Claude MCP tool result becomes an `mcp_call` with server and tool names when present, and with payload text discarded.
+- [x] A documented Claude skill activation becomes a `skill_usage` with skill name only.
+- [x] When a documented tools list exposes an MCP schema, `schema_overhead_tokens` is stored and the schema text is discarded.
 
 ### Unhappy cases
 
-- [ ] Missing thinking tokens leave `reasoning_tokens` `NULL` unless a later measured estimator exists.
-- [ ] A malformed hook payload returns an empty event list.
+- [x] Missing thinking tokens leave `reasoning_tokens` `NULL` unless a later measured estimator exists.
+- [x] A malformed hook payload returns an empty event list.
 
 ### Safeguarding fail points
 
-- [ ] The adapter never reads Claude credential files or session cookies.
-- [ ] Transcript message text is discarded after metrics extraction.
+- [x] The adapter never reads Claude credential files or session cookies.
+- [x] Transcript message text is discarded after metrics extraction.
 
 ## Outputs and owned paths
 
@@ -49,7 +49,7 @@ As the owner, I need Claude Code hooks, OpenTelemetry, and transcripts parsed in
 
 ## Completion duration tracking
 
-- started_at:
-- completed_at:
-- actual_duration:
-- actual_vs_estimated:
+- started_at: 2026-12-26T05:20:00Z
+- completed_at: 2026-12-26T05:20:31Z
+- actual_duration: PT31S
+- actual_vs_estimated: 8 story points; measured PT31S

@@ -67,9 +67,9 @@ stories:
       - src/ingest/apply.ts
       - src/ingest/apply.test.ts
     verify_cmd: npm run test:unit -- src/ingest/apply.test.ts
-    started_at: null
-    completed_at: null
-    actual_duration: null
+    started_at: 2026-12-26T05:18:07Z
+    completed_at: 2026-12-26T05:19:20Z
+    actual_duration: PT1M13S
   story_0006:
     story_file: docs/stories/story_0006.md
     story_points: 8
@@ -80,10 +80,13 @@ stories:
     owned_paths:
       - src/adapters/grok_build.ts
       - src/adapters/grok_build.test.ts
+    shared_paths:
+      - src/adapters/payload.ts
+      - src/adapters/payload.test.ts
     verify_cmd: npm run test:unit -- src/adapters/grok_build.test.ts
-    started_at: null
-    completed_at: null
-    actual_duration: null
+    started_at: 2026-12-26T05:19:20Z
+    completed_at: 2026-12-26T05:20:00Z
+    actual_duration: PT40S
   story_0007:
     story_file: docs/stories/story_0007.md
     story_points: 8
@@ -94,10 +97,13 @@ stories:
     owned_paths:
       - src/adapters/claude_code.ts
       - src/adapters/claude_code.test.ts
+    shared_paths:
+      - src/adapters/payload.ts
+      - src/adapters/payload.test.ts
     verify_cmd: npm run test:unit -- src/adapters/claude_code.test.ts
-    started_at: null
-    completed_at: null
-    actual_duration: null
+    started_at: 2026-12-26T05:20:00Z
+    completed_at: 2026-12-26T05:20:31Z
+    actual_duration: PT31S
   story_0008:
     story_file: docs/stories/story_0008.md
     story_points: 3
@@ -108,9 +114,9 @@ stories:
       - src/tokens/normalize.ts
       - src/tokens/normalize.test.ts
     verify_cmd: npm run test:unit -- src/tokens/normalize.test.ts
-    started_at: null
-    completed_at: null
-    actual_duration: null
+    started_at: 2026-12-26T05:17:52Z
+    completed_at: 2026-12-26T05:18:03Z
+    actual_duration: PT11S
   story_0009:
     story_file: docs/stories/story_0009.md
     story_points: 5
@@ -263,6 +269,9 @@ sprints:
       - story_0007
       - story_0008
     total_story_points: 24
+    started_at: 2026-12-26T05:17:49Z
+    completed_at: 2026-12-26T05:22:29Z
+    actual_duration: PT4M40S
   - sprint: 2
     stories:
       - story_0009

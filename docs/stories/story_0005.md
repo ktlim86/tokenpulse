@@ -2,7 +2,7 @@
 story_id: story_0005
 prd_ref: prd_0001
 title: Idempotent ingest writer
-status: draft
+status: completed
 story_points: 5
 depends_on:
   - story_0001
@@ -21,20 +21,20 @@ As the owner, I need each normalized event written once, so that retries and hoo
 
 ### Happy cases
 
-- [ ] A `token_usage` event inserts one row keyed by the locked `usage_id`.
-- [ ] `mcp_call` and `skill_usage` events insert one row each keyed by their locked ids.
-- [ ] Replaying the same event leaves row counts unchanged.
-- [ ] When an OpenTelemetry `token_usage` row already exists for a `request_id`, a later hook or transcript event with that `request_id` does not insert a second token row.
+- [x] A `token_usage` event inserts one row keyed by the locked `usage_id`.
+- [x] `mcp_call` and `skill_usage` events insert one row each keyed by their locked ids.
+- [x] Replaying the same event leaves row counts unchanged.
+- [x] When an OpenTelemetry `token_usage` row already exists for a `request_id`, a later hook or transcript event with that `request_id` does not insert a second token row.
 
 ### Unhappy cases
 
-- [ ] An event missing `session_id` is rejected and counted.
-- [ ] A write against a closed database returns a visible error.
+- [x] An event missing `session_id` is rejected and counted.
+- [x] A write against a closed database returns a visible error.
 
 ### Safeguarding fail points
 
-- [ ] Ingest writes only redacted metrics fields.
-- [ ] A partial multi-row write rolls back.
+- [x] Ingest writes only redacted metrics fields.
+- [x] A partial multi-row write rolls back.
 
 ## Outputs and owned paths
 
@@ -49,7 +49,7 @@ As the owner, I need each normalized event written once, so that retries and hoo
 
 ## Completion duration tracking
 
-- started_at:
-- completed_at:
-- actual_duration:
-- actual_vs_estimated:
+- started_at: 2026-12-26T05:18:07Z
+- completed_at: 2026-12-26T05:19:20Z
+- actual_duration: PT1M13S
+- actual_vs_estimated: 5 story points; measured PT1M13S
