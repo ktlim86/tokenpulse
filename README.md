@@ -40,7 +40,7 @@ Give the owner one metrics-only view of coding-agent spend. The first adapters a
 
 ## How to use TokenPulse
 
-The commands below match the CLI in `src/cli/main.ts` on `main`. `package.json` currently has no `bin` field and no `build` script, so `npx tokenpulse` and `node dist/cli/index.js` are not valid entrypoints on this commit.
+The commands below match the CLI in `src/cli/main.ts`. After `npm run build`, `package.json` exposes the `tokenpulse` bin at `dist/cli/main.js`. You can also run the TypeScript entrypoint with `npx tsx src/cli/main.ts`.
 
 ### 1. Prerequisites and quick start
 
@@ -51,15 +51,17 @@ The commands below match the CLI in `src/cli/main.ts` on `main`. `package.json` 
 git clone https://github.com/ktlim86/tokenpulse.git
 cd tokenpulse
 npm install
-npx tsc -p tsconfig.build.json
+npm run build
 ```
 
-`npx tsc -p tsconfig.build.json` writes `dist/cli/main.js`. Run either form:
+`npm run build` writes `dist/cli/main.js`. `package.json` registers that file as the `tokenpulse` bin. In this checkout, run either form:
 
 ```bash
 npx tsx src/cli/main.ts --help
 node dist/cli/main.js --help
 ```
+
+When the package is installed, the bin is available as `npx tokenpulse --help`.
 
 Help prints:
 
@@ -73,10 +75,10 @@ tokenpulse mcp
 tokenpulse hook --adapter <id>
 ```
 
-The process reads stdin to completion before it dispatches a command. Pipe JSON for `ingest`, `hook`, and `status-line`. For `serve`, close stdin first:
+Pipe JSON for `ingest`, `hook`, and `status-line`. `serve`, `mcp`, `status`, and `--help` do not wait for stdin to end.
 
 ```bash
-npx tsx src/cli/main.ts serve </dev/null
+npx tsx src/cli/main.ts serve
 ```
 
 Then open `http://127.0.0.1:8787/api/snapshot`. Stop the server with Ctrl+C.
@@ -153,7 +155,7 @@ chmod 600 ~/.tokenpulse/.env
 
 ### 3. CLI commands
 
-Adapter ids are `grok-build` and `claude-code`. The only ingest/hook flag is `--adapter`. Replace `npx tsx src/cli/main.ts` with `node dist/cli/main.js` after compiling.
+Adapter ids are `grok-build` and `claude-code`. The only ingest/hook flag is `--adapter`. Replace `npx tsx src/cli/main.ts` with `npx tokenpulse` or `node dist/cli/main.js` after `npm run build`.
 
 **`ingest`** reads one JSON object, a hook payload, or JSONL on stdin and prints `{ "accepted", "deduped", "rejected" }`. Exit `0` on success, `2` on error.
 
@@ -195,13 +197,13 @@ npx tsx src/cli/main.ts hook --adapter grok-build
 npx tsx src/cli/main.ts hook --adapter claude-code
 ```
 
-**`serve`** starts the loopback dashboard API and prints `http://127.0.0.1:<port>`. It stays up until SIGINT or SIGTERM. Close stdin first, because the CLI waits for stdin to end before dispatch:
+**`serve`** starts the loopback dashboard API and prints `http://127.0.0.1:<port>`. It stays up until SIGINT or SIGTERM.
 
 ```bash
-npx tsx src/cli/main.ts serve </dev/null
+npx tsx src/cli/main.ts serve
 ```
 
-**`mcp`** starts the metrics-only MCP server on stdio. The current entrypoint also reads stdin to completion before dispatch, so a live MCP client that keeps stdin open will not complete a handshake until that read finishes. After a later CLI fix, the intended launch command is:
+**`mcp`** starts the metrics-only MCP server on stdio. A live MCP client can keep stdin open and complete the JSON-RPC handshake.
 
 ```bash
 npx tsx src/cli/main.ts mcp
@@ -398,12 +400,10 @@ Claude Code project MCP file (`.mcp.json`):
 }
 ```
 
-See the stdin note under `mcp` in the CLI section before relying on a live MCP client.
-
 ### 5. Local dashboard API (loopback only)
 
 ```bash
-npx tsx src/cli/main.ts serve </dev/null
+npx tsx src/cli/main.ts serve
 ```
 
 The server binds `127.0.0.1` only. Default URL: `http://127.0.0.1:8787`.
@@ -433,10 +433,15 @@ The browser HTML/CSS/JS dashboard UI (`story_0016`) and Playwright end-to-end te
 
 Keep Turso credentials in the process environment or in `~/.tokenpulse/.env` with mode `0600`. Keep the dashboard on `127.0.0.1`.
 
+### Using TokenPulse in Grok Build cloud sandboxes
+
+Cloud Agent virtual machines share metrics through Turso. Put the secret names `TOKENPULSE_DB_URL` and `TOKENPULSE_DB_AUTH_TOKEN` in the sandbox environment, and set `"turso_enabled": true` in config. Install Grok Build hooks inside the sandbox at `.grok/hooks/*.json` so official session, subagent, and tool events call `tokenpulse hook --adapter grok-build`. Grok Bot records the outer Cloud Agent run with the MCP tool `tokenpulse_log_cloud_run`.
+
 ## How to develop
 
 ```bash
 npm ci
+npm run build
 npm run check
 ```
 

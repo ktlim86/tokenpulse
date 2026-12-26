@@ -1,9 +1,15 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { DEFAULT_CONFIG } from "../../src/config/load.js";
-import { runCli, type CliIo } from "../../src/cli/main.js";
+import {
+  commandReadsStdin,
+  isProcessEntry,
+  runCli,
+  type CliIo,
+} from "../../src/cli/main.js";
 
 const tempDirs: string[] = [];
 
@@ -52,6 +58,37 @@ function grokOtel(): string {
     request_id: "req-cli",
   });
 }
+
+describe("commandReadsStdin", () => {
+  it("reads stdin only for ingest, hook, and status-line commands", () => {
+    expect(commandReadsStdin(["ingest", "--adapter", "grok-build"])).toBe(true);
+    expect(commandReadsStdin(["hook", "--adapter", "claude-code"])).toBe(true);
+    expect(commandReadsStdin(["status-line"])).toBe(true);
+    expect(commandReadsStdin(["statusLine"])).toBe(true);
+  });
+
+  it("does not read stdin for mcp, serve, status, help, or an empty argv", () => {
+    expect(commandReadsStdin(["mcp"])).toBe(false);
+    expect(commandReadsStdin(["serve"])).toBe(false);
+    expect(commandReadsStdin(["status"])).toBe(false);
+    expect(commandReadsStdin(["--help"])).toBe(false);
+    expect(commandReadsStdin(["help"])).toBe(false);
+    expect(commandReadsStdin([])).toBe(false);
+  });
+});
+
+describe("isProcessEntry", () => {
+  it("accepts the CLI module path and an npm-style symlink to it", async () => {
+    const cliPath = fileURLToPath(new URL("../../src/cli/main.ts", import.meta.url));
+    const dir = await mkdtemp(join(tmpdir(), "tokenpulse-bin-"));
+    tempDirs.push(dir);
+    const linkPath = join(dir, "tokenpulse");
+    await symlink(cliPath, linkPath);
+    expect(isProcessEntry(cliPath)).toBe(true);
+    expect(isProcessEntry(linkPath)).toBe(true);
+    expect(isProcessEntry(join(dir, "missing"))).toBe(false);
+  });
+});
 
 describe("runCli happy path", () => {
   it("prints current totals from the database for tokenpulse status", async () => {
