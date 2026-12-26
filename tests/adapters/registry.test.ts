@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { emptyEventsForPayload, type AgentAdapter } from "./types.js";
-import { UnknownAdapterError, createRegistry } from "./registry.js";
+import { emptyEventsForPayload, type AgentAdapter } from "../../src/adapters/types.js";
+import { UnknownAdapterError, createRegistry } from "../../src/adapters/registry.js";
 
 function stubAdapter(id: AgentAdapter["id"]): AgentAdapter {
   return {

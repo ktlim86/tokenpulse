@@ -41,11 +41,11 @@ As the owner, I need each normalized event written once, so that retries and hoo
 - outputs: ingest writer
 - owned_paths:
   - `src/ingest/apply.ts`
-  - `src/ingest/apply.test.ts`
+  - `tests/ingest/apply.test.ts`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/ingest/apply.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/ingest/apply.test.ts`
 
 ## Completion duration tracking
 

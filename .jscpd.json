@@ -1,0 +1,4 @@
+{
+  "path": ["src"],
+  "ignore": ["tests/**", "dist/**", "coverage/**", "node_modules/**"]
+}

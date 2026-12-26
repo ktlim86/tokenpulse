@@ -41,11 +41,11 @@ As the owner, I need Claude Code hooks, OpenTelemetry, and transcripts parsed in
 - outputs: Claude Code adapter
 - owned_paths:
   - `src/adapters/claude_code.ts`
-  - `src/adapters/claude_code.test.ts`
+  - `tests/adapters/claude_code.test.ts`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/adapters/claude_code.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/adapters/claude_code.test.ts`
 
 ## Completion duration tracking
 

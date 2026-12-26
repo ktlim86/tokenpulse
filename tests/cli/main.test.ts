@@ -2,8 +2,8 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { DEFAULT_CONFIG } from "../config/load.js";
-import { runCli, type CliIo } from "./main.js";
+import { DEFAULT_CONFIG } from "../../src/config/load.js";
+import { runCli, type CliIo } from "../../src/cli/main.js";
 
 const tempDirs: string[] = [];
 

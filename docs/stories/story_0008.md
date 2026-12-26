@@ -36,11 +36,11 @@ As the owner, I need exact provider counts kept separate from estimates, so that
 - outputs: token field normalizer
 - owned_paths:
   - `src/tokens/normalize.ts`
-  - `src/tokens/normalize.test.ts`
+  - `tests/tokens/normalize.test.ts`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/tokens/normalize.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/tokens/normalize.test.ts`
 
 ## Completion duration tracking
 

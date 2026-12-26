@@ -3,7 +3,7 @@ import type { Client } from "@libsql/client";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { openStorage } from "../storage/client.js";
+import { openStorage } from "../../src/storage/client.js";
 import {
   concurrencySeries,
   listSubagentHistory,
@@ -11,7 +11,7 @@ import {
   liveSubagentCount,
   recordSubagentStart,
   recordSubagentStop,
-} from "./subagents.js";
+} from "../../src/runs/subagents.js";
 
 const runFolders: string[] = [];
 

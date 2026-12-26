@@ -35,13 +35,13 @@ As a later adapter author, I need one parse contract, so that Codex, Antigravity
 - outputs: `AgentAdapter` types and registry
 - owned_paths:
   - `src/adapters/types.ts`
-  - `src/adapters/types.test.ts`
+  - `tests/adapters/types.test.ts`
   - `src/adapters/registry.ts`
-  - `src/adapters/registry.test.ts`
+  - `tests/adapters/registry.test.ts`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/adapters/types.test.ts src/adapters/registry.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/adapters/types.test.ts tests/adapters/registry.test.ts`
 
 ## Completion duration tracking
 

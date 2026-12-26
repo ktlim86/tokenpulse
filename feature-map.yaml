@@ -8,11 +8,11 @@ stories:
     sprint: 0
     owned_paths:
       - src/storage/schema.ts
-      - src/storage/schema.test.ts
+      - tests/storage/schema.test.ts
       - src/storage/client.ts
-      - src/storage/client.test.ts
+      - tests/storage/client.test.ts
       - migrations/0001_init.sql
-    verify_cmd: npm run test:unit -- src/storage/schema.test.ts src/storage/client.test.ts
+    verify_cmd: npm run test:unit -- tests/storage/schema.test.ts tests/storage/client.test.ts
     started_at: 2026-12-26T05:07:12Z
     completed_at: 2026-12-26T05:08:09Z
     actual_duration: PT57S
@@ -23,9 +23,9 @@ stories:
     sprint: 0
     owned_paths:
       - src/config/load.ts
-      - src/config/load.test.ts
+      - tests/config/load.test.ts
       - tokenpulse.config.json
-    verify_cmd: npm run test:unit -- src/config/load.test.ts
+    verify_cmd: npm run test:unit -- tests/config/load.test.ts
     started_at: 2026-12-26T05:08:10Z
     completed_at: 2026-12-26T05:09:00Z
     actual_duration: PT50S
@@ -36,10 +36,10 @@ stories:
     sprint: 0
     owned_paths:
       - src/adapters/types.ts
-      - src/adapters/types.test.ts
+      - tests/adapters/types.test.ts
       - src/adapters/registry.ts
-      - src/adapters/registry.test.ts
-    verify_cmd: npm run test:unit -- src/adapters/types.test.ts src/adapters/registry.test.ts
+      - tests/adapters/registry.test.ts
+    verify_cmd: npm run test:unit -- tests/adapters/types.test.ts tests/adapters/registry.test.ts
     started_at: 2026-12-26T05:09:01Z
     completed_at: 2026-12-26T05:09:39Z
     actual_duration: PT38S
@@ -50,8 +50,8 @@ stories:
     sprint: 0
     owned_paths:
       - src/privacy/redact.ts
-      - src/privacy/redact.test.ts
-    verify_cmd: npm run test:unit -- src/privacy/redact.test.ts
+      - tests/privacy/redact.test.ts
+    verify_cmd: npm run test:unit -- tests/privacy/redact.test.ts
     started_at: 2026-12-26T05:09:39Z
     completed_at: 2026-12-26T05:10:31Z
     actual_duration: PT52S
@@ -65,8 +65,8 @@ stories:
     sprint: 1
     owned_paths:
       - src/ingest/apply.ts
-      - src/ingest/apply.test.ts
-    verify_cmd: npm run test:unit -- src/ingest/apply.test.ts
+      - tests/ingest/apply.test.ts
+    verify_cmd: npm run test:unit -- tests/ingest/apply.test.ts
     started_at: 2026-12-26T05:18:07Z
     completed_at: 2026-12-26T05:19:20Z
     actual_duration: PT1M13S
@@ -79,11 +79,11 @@ stories:
     sprint: 1
     owned_paths:
       - src/adapters/grok_build.ts
-      - src/adapters/grok_build.test.ts
+      - tests/adapters/grok_build.test.ts
     shared_paths:
       - src/adapters/payload.ts
-      - src/adapters/payload.test.ts
-    verify_cmd: npm run test:unit -- src/adapters/grok_build.test.ts
+      - tests/adapters/payload.test.ts
+    verify_cmd: npm run test:unit -- tests/adapters/grok_build.test.ts
     started_at: 2026-12-26T05:19:20Z
     completed_at: 2026-12-26T05:20:00Z
     actual_duration: PT40S
@@ -96,11 +96,11 @@ stories:
     sprint: 1
     owned_paths:
       - src/adapters/claude_code.ts
-      - src/adapters/claude_code.test.ts
+      - tests/adapters/claude_code.test.ts
     shared_paths:
       - src/adapters/payload.ts
-      - src/adapters/payload.test.ts
-    verify_cmd: npm run test:unit -- src/adapters/claude_code.test.ts
+      - tests/adapters/payload.test.ts
+    verify_cmd: npm run test:unit -- tests/adapters/claude_code.test.ts
     started_at: 2026-12-26T05:20:00Z
     completed_at: 2026-12-26T05:20:31Z
     actual_duration: PT31S
@@ -112,8 +112,8 @@ stories:
     sprint: 1
     owned_paths:
       - src/tokens/normalize.ts
-      - src/tokens/normalize.test.ts
-    verify_cmd: npm run test:unit -- src/tokens/normalize.test.ts
+      - tests/tokens/normalize.test.ts
+    verify_cmd: npm run test:unit -- tests/tokens/normalize.test.ts
     started_at: 2026-12-26T05:17:52Z
     completed_at: 2026-12-26T05:18:03Z
     actual_duration: PT11S
@@ -127,9 +127,9 @@ stories:
     sprint: 2
     owned_paths:
       - src/ingest/dedup.ts
-      - src/ingest/dedup.test.ts
+      - tests/ingest/dedup.test.ts
       - tests/integration/hook_dedup.test.ts
-    verify_cmd: npm run test:unit -- src/ingest/dedup.test.ts && npm run test:integration -- tests/integration/hook_dedup.test.ts
+    verify_cmd: npm run test:unit -- tests/ingest/dedup.test.ts && npm run test:integration -- tests/integration/hook_dedup.test.ts
     started_at: 2026-12-26T05:45:30Z
     completed_at: 2026-12-26T05:46:01Z
     actual_duration: PT31S
@@ -143,8 +143,8 @@ stories:
     sprint: 2
     owned_paths:
       - src/runs/subagents.ts
-      - src/runs/subagents.test.ts
-    verify_cmd: npm run test:unit -- src/runs/subagents.test.ts
+      - tests/runs/subagents.test.ts
+    verify_cmd: npm run test:unit -- tests/runs/subagents.test.ts
     started_at: 2026-12-26T05:46:04Z
     completed_at: 2026-12-26T05:46:24Z
     actual_duration: PT20S
@@ -157,10 +157,10 @@ stories:
     sprint: 2
     owned_paths:
       - src/ingest/failures.ts
-      - src/ingest/failures.test.ts
+      - tests/ingest/failures.test.ts
       - src/storage/sync.ts
-      - src/storage/sync.test.ts
-    verify_cmd: npm run test:unit -- src/ingest/failures.test.ts src/storage/sync.test.ts
+      - tests/storage/sync.test.ts
+    verify_cmd: npm run test:unit -- tests/ingest/failures.test.ts tests/storage/sync.test.ts
     started_at: 2026-12-26T05:46:26Z
     completed_at: 2026-12-26T05:46:58Z
     actual_duration: PT32S
@@ -175,8 +175,8 @@ stories:
     sprint: 2
     owned_paths:
       - src/cli/main.ts
-      - src/cli/main.test.ts
-    verify_cmd: npm run test:unit -- src/cli/main.test.ts
+      - tests/cli/main.test.ts
+    verify_cmd: npm run test:unit -- tests/cli/main.test.ts
     started_at: 2026-12-26T05:46:58Z
     completed_at: 2026-12-26T05:49:12Z
     actual_duration: PT2M14S
@@ -189,8 +189,8 @@ stories:
     sprint: 3
     owned_paths:
       - src/statusline/render.ts
-      - src/statusline/render.test.ts
-    verify_cmd: npm run test:unit -- src/statusline/render.test.ts
+      - tests/statusline/render.test.ts
+    verify_cmd: npm run test:unit -- tests/statusline/render.test.ts
     started_at: null
     completed_at: null
     actual_duration: null
@@ -204,9 +204,9 @@ stories:
     sprint: 3
     owned_paths:
       - src/dashboard/server.ts
-      - src/dashboard/server.test.ts
+      - tests/dashboard/server.test.ts
       - tests/integration/dashboard_bind.test.ts
-    verify_cmd: npm run test:unit -- src/dashboard/server.test.ts && npm run test:integration -- tests/integration/dashboard_bind.test.ts
+    verify_cmd: npm run test:unit -- tests/dashboard/server.test.ts && npm run test:integration -- tests/integration/dashboard_bind.test.ts
     started_at: null
     completed_at: null
     actual_duration: null
@@ -219,8 +219,8 @@ stories:
     sprint: 3
     owned_paths:
       - src/mcp/server.ts
-      - src/mcp/server.test.ts
-    verify_cmd: npm run test:unit -- src/mcp/server.test.ts
+      - tests/mcp/server.test.ts
+    verify_cmd: npm run test:unit -- tests/mcp/server.test.ts
     started_at: null
     completed_at: null
     actual_duration: null
@@ -232,10 +232,10 @@ stories:
     sprint: 4
     owned_paths:
       - src/dashboard/ui/page.ts
-      - src/dashboard/ui/page.test.ts
+      - tests/dashboard/ui/page.test.ts
       - src/dashboard/ui/assets/dashboard.css
       - src/dashboard/ui/assets/dashboard.js
-    verify_cmd: npm run test:unit -- src/dashboard/ui/page.test.ts
+    verify_cmd: npm run test:unit -- tests/dashboard/ui/page.test.ts
     started_at: null
     completed_at: null
     actual_duration: null

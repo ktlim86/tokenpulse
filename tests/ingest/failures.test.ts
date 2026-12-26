@@ -2,14 +2,14 @@ import type { Client } from "@libsql/client";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { afterEach, describe, expect, it } from "vitest";
-import { grokBuildAdapter } from "../adapters/grok_build.js";
-import { openStorage } from "../storage/client.js";
+import { grokBuildAdapter } from "../../src/adapters/grok_build.js";
+import { openStorage } from "../../src/storage/client.js";
 import {
   formatFailureLog,
   ingestJsonl,
   retryBusyWrite,
   splitJsonl,
-} from "./failures.js";
+} from "../../src/ingest/failures.js";
 
 const failureDirs: string[] = [];
 

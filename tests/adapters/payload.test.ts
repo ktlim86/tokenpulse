@@ -12,7 +12,7 @@ import {
   skillUsageEvents,
   toolsListEvents,
   withFields,
-} from "./payload.js";
+} from "../../src/adapters/payload.js";
 
 describe("payload readers", () => {
   it("reads documented string and number keys from a flattened record", () => {

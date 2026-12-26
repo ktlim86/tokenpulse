@@ -39,11 +39,11 @@ As the owner, I need `ingest`, `status`, `serve`, `mcp`, and `hook` commands, so
 - outputs: CLI entrypoints
 - owned_paths:
   - `src/cli/main.ts`
-  - `src/cli/main.test.ts`
+  - `tests/cli/main.test.ts`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/cli/main.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/cli/main.test.ts`
 
 ## Completion duration tracking
 

@@ -36,14 +36,14 @@ As the owner, I need a queryable metrics store, so that every later surface read
 - outputs: SQLite/Turso schema and client
 - owned_paths:
   - `src/storage/schema.ts`
-  - `src/storage/schema.test.ts`
+  - `tests/storage/schema.test.ts`
   - `src/storage/client.ts`
-  - `src/storage/client.test.ts`
+  - `tests/storage/client.test.ts`
   - `migrations/0001_init.sql`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/storage/schema.test.ts src/storage/client.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/storage/schema.test.ts tests/storage/client.test.ts`
 
 ## Completion duration tracking
 

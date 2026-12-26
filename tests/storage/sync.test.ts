@@ -3,14 +3,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import type { Client } from "@libsql/client";
-import type { NormalizedEvent } from "../adapters/types.js";
-import { openStorage } from "./client.js";
+import type { NormalizedEvent } from "../../src/adapters/types.js";
+import { openStorage } from "../../src/storage/client.js";
 import {
   readLocalTotals,
   readRemoteStatus,
   writeLocalAndSync,
   type RemoteWriter,
-} from "./sync.js";
+} from "../../src/storage/sync.js";
 
 const syncDirs: string[] = [];
 

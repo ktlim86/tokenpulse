@@ -37,13 +37,13 @@ As the owner, I need a local page with live subagent count, ticking durations, a
 - outputs: dashboard HTML, CSS, and browser script
 - owned_paths:
   - `src/dashboard/ui/page.ts`
-  - `src/dashboard/ui/page.test.ts`
+  - `tests/dashboard/ui/page.test.ts`
   - `src/dashboard/ui/assets/dashboard.css`
   - `src/dashboard/ui/assets/dashboard.js`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/dashboard/ui/page.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/dashboard/ui/page.test.ts`
 
 ## Completion duration tracking
 

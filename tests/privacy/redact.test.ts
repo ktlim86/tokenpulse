@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { formatRedactionLog, redactForStorage, redactThenWrite } from "./redact.js";
+import {
+  formatRedactionLog,
+  redactForStorage,
+  redactThenWrite,
+} from "../../src/privacy/redact.js";
 
 describe("redactForStorage metrics", () => {
   it("keeps usage numbers and drops message text", () => {

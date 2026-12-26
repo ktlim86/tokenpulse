@@ -3,13 +3,13 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { afterEach, describe, expect, it } from "vitest";
 import type { Client } from "@libsql/client";
-import { openStorage } from "../storage/client.js";
+import { openStorage } from "../../src/storage/client.js";
 import {
   filterDuplicateHooks,
   hookFingerprint,
   ingestDedupedHooks,
   type HookSighting,
-} from "./dedup.js";
+} from "../../src/ingest/dedup.js";
 
 const WINDOW_MS = 2000;
 const tempDirs: string[] = [];

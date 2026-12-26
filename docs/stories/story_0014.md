@@ -39,12 +39,12 @@ As the dashboard UI, I need snapshot and live event endpoints, so that the brows
 - outputs: dashboard HTTP/SSE API
 - owned_paths:
   - `src/dashboard/server.ts`
-  - `src/dashboard/server.test.ts`
+  - `tests/dashboard/server.test.ts`
   - `tests/integration/dashboard_bind.test.ts`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/dashboard/server.test.ts && npm run test:integration -- tests/integration/dashboard_bind.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/dashboard/server.test.ts && npm run test:integration -- tests/integration/dashboard_bind.test.ts`
 
 ## Completion duration tracking
 

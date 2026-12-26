@@ -36,12 +36,12 @@ As the owner, I need one validated config file, so that storage, dashboard bind,
 - outputs: validated runtime config
 - owned_paths:
   - `src/config/load.ts`
-  - `src/config/load.test.ts`
+  - `tests/config/load.test.ts`
   - `tokenpulse.config.json`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/config/load.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/config/load.test.ts`
 
 ## Completion duration tracking
 

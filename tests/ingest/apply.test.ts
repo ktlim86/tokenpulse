@@ -3,9 +3,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Client } from "@libsql/client";
 import { afterEach, describe, expect, it } from "vitest";
-import type { NormalizedEvent } from "../adapters/types.js";
-import { openStorage } from "../storage/client.js";
-import { applyEvents, usageIdFor } from "./apply.js";
+import type { NormalizedEvent } from "../../src/adapters/types.js";
+import { openStorage } from "../../src/storage/client.js";
+import { applyEvents, usageIdFor } from "../../src/ingest/apply.js";
 
 const tempDirs: string[] = [];
 

@@ -6,7 +6,7 @@ import {
   isNormalizedEvent,
   type AgentAdapter,
   type NormalizedEvent,
-} from "./types.js";
+} from "../../src/adapters/types.js";
 
 const sampleEvent: NormalizedEvent = {
   kind: "token_usage",

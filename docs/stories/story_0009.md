@@ -38,12 +38,12 @@ As the owner, I need `[compat.claude]` double fires collapsed, so that one tool 
 - outputs: hook dedup
 - owned_paths:
   - `src/ingest/dedup.ts`
-  - `src/ingest/dedup.test.ts`
+  - `tests/ingest/dedup.test.ts`
   - `tests/integration/hook_dedup.test.ts`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/ingest/dedup.test.ts && npm run test:integration -- tests/integration/hook_dedup.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/ingest/dedup.test.ts && npm run test:integration -- tests/integration/hook_dedup.test.ts`
 
 ## Completion duration tracking
 

@@ -38,13 +38,13 @@ As the owner, I need bad lines, busy SQLite, and Turso timeouts to stay visible,
 - outputs: failure handlers
 - owned_paths:
   - `src/ingest/failures.ts`
-  - `src/ingest/failures.test.ts`
+  - `tests/ingest/failures.test.ts`
   - `src/storage/sync.ts`
-  - `src/storage/sync.test.ts`
+  - `tests/storage/sync.test.ts`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/ingest/failures.test.ts src/storage/sync.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/ingest/failures.test.ts tests/storage/sync.test.ts`
 
 ## Completion duration tracking
 

@@ -37,11 +37,11 @@ As the owner, I need Grok Build and Claude Code status lines to show live TokenP
 - outputs: status line commands
 - owned_paths:
   - `src/statusline/render.ts`
-  - `src/statusline/render.test.ts`
+  - `tests/statusline/render.test.ts`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/statusline/render.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/statusline/render.test.ts`
 
 ## Completion duration tracking
 

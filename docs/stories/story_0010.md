@@ -38,11 +38,11 @@ As the owner, I need live subagent count, ticking duration, and history, so that
 - outputs: subagent run tracker
 - owned_paths:
   - `src/runs/subagents.ts`
-  - `src/runs/subagents.test.ts`
+  - `tests/runs/subagents.test.ts`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/runs/subagents.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/runs/subagents.test.ts`
 
 ## Completion duration tracking
 

@@ -11,7 +11,7 @@ import {
   applyInitMigration,
   listSchemaSql,
   listTableColumns,
-} from "./schema.js";
+} from "../../src/storage/schema.js";
 
 const tempDirs: string[] = [];
 
