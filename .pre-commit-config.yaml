@@ -1,0 +1,39 @@
+# Fast local seatbelt. Runs on staged files only.
+# GitHub Continuous Integration (CI) plus branch protection is the unbypassable gate.
+default_install_hook_types: [pre-commit]
+fail_fast: false
+repos:
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint
+        entry: npx eslint --max-warnings=0
+        language: system
+        types_or: [javascript, ts, tsx]
+        pass_filenames: true
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: check-merge-conflict
+      - id: debug-statements
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: no-commit-to-branch
+        args: [--branch, main]
+
+  - repo: local
+    hooks:
+      - id: engineering-guardrails
+        name: engineering-guardrails
+        entry: python3 scripts/check_engineering_guardrails.py
+        language: system
+        pass_filenames: false
+        always_run: true

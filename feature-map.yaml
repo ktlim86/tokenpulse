@@ -1,0 +1,292 @@
+prd_ref: prd_0001
+config_ref: tokenpulse.config.json
+stories:
+  story_0001:
+    story_file: docs/stories/story_0001.md
+    story_points: 5
+    depends_on: []
+    wave: 0
+    owned_paths:
+      - src/storage/schema.ts
+      - src/storage/schema.test.ts
+      - src/storage/client.ts
+      - src/storage/client.test.ts
+      - migrations/0001_init.sql
+    verify_cmd: npm run test:unit -- src/storage/schema.test.ts src/storage/client.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0002:
+    story_file: docs/stories/story_0002.md
+    story_points: 3
+    depends_on: []
+    wave: 0
+    owned_paths:
+      - src/config/load.ts
+      - src/config/load.test.ts
+      - tokenpulse.config.json
+    verify_cmd: npm run test:unit -- src/config/load.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0003:
+    story_file: docs/stories/story_0003.md
+    story_points: 2
+    depends_on: []
+    wave: 0
+    owned_paths:
+      - src/adapters/types.ts
+      - src/adapters/types.test.ts
+      - src/adapters/registry.ts
+      - src/adapters/registry.test.ts
+    verify_cmd: npm run test:unit -- src/adapters/types.test.ts src/adapters/registry.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0004:
+    story_file: docs/stories/story_0004.md
+    story_points: 3
+    depends_on: []
+    wave: 0
+    owned_paths:
+      - src/privacy/redact.ts
+      - src/privacy/redact.test.ts
+    verify_cmd: npm run test:unit -- src/privacy/redact.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0005:
+    story_file: docs/stories/story_0005.md
+    story_points: 5
+    depends_on:
+      - story_0001
+      - story_0002
+      - story_0004
+    wave: 1
+    owned_paths:
+      - src/ingest/apply.ts
+      - src/ingest/apply.test.ts
+    verify_cmd: npm run test:unit -- src/ingest/apply.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0006:
+    story_file: docs/stories/story_0006.md
+    story_points: 8
+    depends_on:
+      - story_0003
+      - story_0004
+    wave: 1
+    owned_paths:
+      - src/adapters/grok_build.ts
+      - src/adapters/grok_build.test.ts
+    verify_cmd: npm run test:unit -- src/adapters/grok_build.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0007:
+    story_file: docs/stories/story_0007.md
+    story_points: 8
+    depends_on:
+      - story_0003
+      - story_0004
+    wave: 1
+    owned_paths:
+      - src/adapters/claude_code.ts
+      - src/adapters/claude_code.test.ts
+    verify_cmd: npm run test:unit -- src/adapters/claude_code.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0008:
+    story_file: docs/stories/story_0008.md
+    story_points: 3
+    depends_on:
+      - story_0004
+    wave: 1
+    owned_paths:
+      - src/tokens/normalize.ts
+      - src/tokens/normalize.test.ts
+    verify_cmd: npm run test:unit -- src/tokens/normalize.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0009:
+    story_file: docs/stories/story_0009.md
+    story_points: 5
+    depends_on:
+      - story_0005
+      - story_0006
+      - story_0007
+    wave: 2
+    owned_paths:
+      - src/ingest/dedup.ts
+      - src/ingest/dedup.test.ts
+      - tests/integration/hook_dedup.test.ts
+    verify_cmd: npm run test:unit -- src/ingest/dedup.test.ts && npm run test:integration -- tests/integration/hook_dedup.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0010:
+    story_file: docs/stories/story_0010.md
+    story_points: 5
+    depends_on:
+      - story_0005
+      - story_0006
+      - story_0007
+    wave: 2
+    owned_paths:
+      - src/runs/subagents.ts
+      - src/runs/subagents.test.ts
+    verify_cmd: npm run test:unit -- src/runs/subagents.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0011:
+    story_file: docs/stories/story_0011.md
+    story_points: 5
+    depends_on:
+      - story_0001
+      - story_0005
+    wave: 2
+    owned_paths:
+      - src/ingest/failures.ts
+      - src/ingest/failures.test.ts
+      - src/storage/sync.ts
+      - src/storage/sync.test.ts
+    verify_cmd: npm run test:unit -- src/ingest/failures.test.ts src/storage/sync.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0012:
+    story_file: docs/stories/story_0012.md
+    story_points: 5
+    depends_on:
+      - story_0002
+      - story_0005
+      - story_0006
+      - story_0007
+    wave: 2
+    owned_paths:
+      - src/cli/main.ts
+      - src/cli/main.test.ts
+    verify_cmd: npm run test:unit -- src/cli/main.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0013:
+    story_file: docs/stories/story_0013.md
+    story_points: 3
+    depends_on:
+      - story_0005
+      - story_0012
+    wave: 3
+    owned_paths:
+      - src/statusline/render.ts
+      - src/statusline/render.test.ts
+    verify_cmd: npm run test:unit -- src/statusline/render.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0014:
+    story_file: docs/stories/story_0014.md
+    story_points: 5
+    depends_on:
+      - story_0001
+      - story_0005
+      - story_0010
+    wave: 3
+    owned_paths:
+      - src/dashboard/server.ts
+      - src/dashboard/server.test.ts
+      - tests/integration/dashboard_bind.test.ts
+    verify_cmd: npm run test:unit -- src/dashboard/server.test.ts && npm run test:integration -- tests/integration/dashboard_bind.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0015:
+    story_file: docs/stories/story_0015.md
+    story_points: 5
+    depends_on:
+      - story_0001
+      - story_0005
+    wave: 3
+    owned_paths:
+      - src/mcp/server.ts
+      - src/mcp/server.test.ts
+    verify_cmd: npm run test:unit -- src/mcp/server.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0016:
+    story_file: docs/stories/story_0016.md
+    story_points: 8
+    depends_on:
+      - story_0014
+    wave: 4
+    owned_paths:
+      - src/dashboard/ui/page.ts
+      - src/dashboard/ui/page.test.ts
+      - src/dashboard/ui/assets/dashboard.css
+      - src/dashboard/ui/assets/dashboard.js
+    verify_cmd: npm run test:unit -- src/dashboard/ui/page.test.ts
+    started_at: null
+    completed_at: null
+    actual_duration: null
+  story_0017:
+    story_file: docs/stories/story_0017.md
+    story_points: 3
+    depends_on:
+      - story_0016
+    wave: 5
+    owned_paths:
+      - tests/e2e/dashboard.spec.ts
+    verify_cmd: npx playwright test tests/e2e/dashboard.spec.ts --repeat-each=3
+    started_at: null
+    completed_at: null
+    actual_duration: null
+waves:
+  - wave: 0
+    stories:
+      - story_0001
+      - story_0002
+      - story_0003
+      - story_0004
+    total_story_points: 13
+  - wave: 1
+    stories:
+      - story_0005
+      - story_0006
+      - story_0007
+      - story_0008
+    total_story_points: 24
+  - wave: 2
+    stories:
+      - story_0009
+      - story_0010
+      - story_0011
+      - story_0012
+    total_story_points: 20
+  - wave: 3
+    stories:
+      - story_0013
+      - story_0014
+      - story_0015
+    total_story_points: 13
+  - wave: 4
+    stories:
+      - story_0016
+    total_story_points: 8
+  - wave: 5
+    stories:
+      - story_0017
+    total_story_points: 3
+critical_path:
+  stories:
+    - story_0001
+    - story_0005
+    - story_0010
+    - story_0014
+    - story_0016
+    - story_0017
+  total_story_points: 31
