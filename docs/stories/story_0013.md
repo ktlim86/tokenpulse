@@ -2,7 +2,7 @@
 story_id: story_0013
 prd_ref: prd_0001
 title: Native status line scripts
-status: draft
+status: completed
 story_points: 3
 depends_on:
   - story_0005
@@ -20,17 +20,17 @@ As the owner, I need Grok Build and Claude Code status lines to show live TokenP
 
 ### Happy cases
 
-- [ ] The Grok Build status-line command prints one line with input, output, reasoning, and live subagent count.
-- [ ] The Claude Code `statusLine` command prints the same metrics from the same database.
+- [x] The Grok Build status-line command prints one line with input, output, reasoning, and live subagent count.
+- [x] The Claude Code `statusLine` command prints the same metrics from the same database.
 
 ### Unhappy cases
 
-- [ ] Missing database prints a short unavailable marker and exits 0.
-- [ ] Malformed status-line stdin still prints stored totals.
+- [x] Missing database prints a short unavailable marker and exits 0.
+- [x] Malformed status-line stdin still prints stored totals.
 
 ### Safeguarding fail points
 
-- [ ] Status-line scripts do not write hook stdin prompt fields to disk.
+- [x] Status-line scripts do not write hook stdin prompt fields to disk.
 
 ## Outputs and owned paths
 
@@ -45,7 +45,7 @@ As the owner, I need Grok Build and Claude Code status lines to show live TokenP
 
 ## Completion duration tracking
 
-- started_at:
-- completed_at:
-- actual_duration:
-- actual_vs_estimated:
+- started_at: 2026-12-26T06:36:30Z
+- completed_at: 2026-12-26T06:37:00Z
+- actual_duration: PT30S
+- actual_vs_estimated: 3 story points; measured PT30S

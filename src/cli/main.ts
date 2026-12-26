@@ -10,9 +10,14 @@ import { loadConfig, type RuntimeConfig } from "../config/load.js";
 import { applyEvents } from "../ingest/apply.js";
 import { ingestDedupedHooks, sightingFromHook } from "../ingest/dedup.js";
 import { formatFailureLog, ingestJsonl } from "../ingest/failures.js";
-import { liveSubagentCount } from "../runs/subagents.js";
-import { openStorage } from "../storage/client.js";
-import { readLocalTotals } from "../storage/sync.js";
+import {
+  UNAVAILABLE_STATUS_LINE,
+  parseStatusLineStdin,
+  readStatusLineMetrics,
+  renderStatusLine,
+  statusLineDatabaseExists,
+} from "../statusline/render.js";
+import { openCliClient, runMcp, runServe } from "./runtime.js";
 
 export type CliIo = {
   stdin: string;
@@ -24,11 +29,14 @@ export type CliOptions = {
   cwd?: string;
   homeDir?: string;
   env?: NodeJS.ProcessEnv;
+  holdOpen?: boolean;
   io: CliIo;
 };
 
 const HELP = `tokenpulse ingest --adapter <id>
 tokenpulse status [--session <id>]
+tokenpulse status-line
+tokenpulse statusLine
 tokenpulse serve
 tokenpulse mcp
 tokenpulse hook --adapter <id>
@@ -55,15 +63,26 @@ async function dispatch(
   args: string[],
   options: CliOptions,
 ): Promise<number> {
-  if (command === "serve" || command === "mcp") {
-    return laterSurface(command, options);
+  if (command === "serve") {
+    return runServe(options);
   }
-  const config = await loadCliConfig(options);
-  const client = await openCliStorage(config, options.homeDir ?? homedir());
+  if (command === "mcp") {
+    return runMcp(options);
+  }
+  if (command === "status-line" || command === "statusLine") {
+    return writeStatusLine(options);
+  }
+  const opened = await openCliClient(options);
   try {
-    return await runStorageCommand(command, args, options, config, client);
+    return await runStorageCommand(
+      command,
+      args,
+      options,
+      opened.config,
+      opened.client,
+    );
   } finally {
-    client.close();
+    opened.client.close();
   }
 }
 
@@ -187,18 +206,34 @@ function collectEvents(
 }
 
 async function writeStatus(client: Client, io: CliIo): Promise<number> {
-  const totals = await readLocalTotals(client);
-  const live = await liveSubagentCount(client);
-  io.stdout.write(
-    `input=${String(totals.input)} output=${String(totals.output)} live_subagents=${String(live)}\n`,
-  );
+  io.stdout.write(`${renderStatusLine(await readStatusLineMetrics(client))}\n`);
   return 0;
 }
 
-async function laterSurface(command: string, options: CliOptions): Promise<number> {
-  await loadCliConfig(options);
-  options.io.stderr.write(`${command}_unavailable\n`);
-  return 2;
+async function writeStatusLine(options: CliOptions): Promise<number> {
+  parseStatusLineStdin(options.io.stdin);
+  try {
+    options.io.stdout.write(`${await readStoredStatusLine(options)}\n`);
+    return 0;
+  } catch {
+    options.io.stdout.write(`${UNAVAILABLE_STATUS_LINE}\n`);
+    return 0;
+  }
+}
+
+async function readStoredStatusLine(options: CliOptions): Promise<string> {
+  const config = await loadCliConfig(options);
+  const homeDir = options.homeDir ?? homedir();
+  const sqlitePath = expandHome(config.storage.sqlite_path, homeDir);
+  if (!(await statusLineDatabaseExists(sqlitePath))) {
+    return UNAVAILABLE_STATUS_LINE;
+  }
+  const opened = await openCliClient({ ...options, homeDir });
+  try {
+    return renderStatusLine(await readStatusLineMetrics(opened.client));
+  } finally {
+    opened.client.close();
+  }
 }
 
 async function loadCliConfig(options: CliOptions): Promise<RuntimeConfig> {
@@ -206,17 +241,6 @@ async function loadCliConfig(options: CliOptions): Promise<RuntimeConfig> {
     cwd: options.cwd ?? process.cwd(),
     homeDir: options.homeDir ?? homedir(),
     env: options.env ?? process.env,
-  });
-}
-
-async function openCliStorage(config: RuntimeConfig, homeDir: string): Promise<Client> {
-  return openStorage({
-    sqlitePath: expandHome(config.storage.sqlite_path, homeDir),
-    tursoEnabled: config.storage.turso_enabled,
-    ...(config.storage.db_url === undefined ? {} : { dbUrl: config.storage.db_url }),
-    ...(config.storage.db_auth_token === undefined
-      ? {}
-      : { authToken: config.storage.db_auth_token }),
   });
 }
 
