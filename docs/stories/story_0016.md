@@ -2,7 +2,7 @@
 story_id: story_0016
 prd_ref: prd_0001
 title: Local web dashboard UI
-status: draft
+status: completed
 story_points: 8
 depends_on:
   - story_0014
@@ -19,18 +19,18 @@ As the owner, I need a local page with live subagent count, ticking durations, a
 
 ### Happy cases
 
-- [ ] The page shows live parallel subagent count and ticking durations from Server-Sent Events.
-- [ ] The page shows a concurrency time-series chart and per-agent, thinking, MCP, and skill token breakdowns.
+- [x] The page shows live parallel subagent count and ticking durations from Server-Sent Events.
+- [x] The page shows a concurrency time-series chart and per-agent, thinking, MCP, and skill token breakdowns.
 
 ### Unhappy cases
 
-- [ ] An empty database shows an empty state, not a blank page.
-- [ ] An SSE error shows a visible reconnect message.
+- [x] An empty database shows an empty state, not a blank page.
+- [x] An SSE error shows a visible reconnect message.
 
 ### Safeguarding fail points
 
-- [ ] The page loads only from `127.0.0.1`.
-- [ ] The page never renders prompt or code text.
+- [x] The page loads only from `127.0.0.1`.
+- [x] The page never renders prompt or code text.
 
 ## Outputs and owned paths
 
@@ -47,7 +47,7 @@ As the owner, I need a local page with live subagent count, ticking durations, a
 
 ## Completion duration tracking
 
-- started_at:
-- completed_at:
-- actual_duration:
-- actual_vs_estimated:
+- started_at: 2026-12-26T13:29:09Z
+- completed_at: 2026-12-26T13:34:10Z
+- actual_duration: PT5M1S
+- actual_vs_estimated: 8 story points; measured PT5M1S

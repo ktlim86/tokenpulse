@@ -1,9 +1,26 @@
+import { readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import type { Client } from "@libsql/client";
 import { readMetricsSnapshot, type MetricsSnapshot } from "./snapshot.js";
+import { renderDashboardPage } from "./ui/page.js";
 
 export const LOOPBACK_HOST = "127.0.0.1";
+
+const ASSET_ROOT = fileURLToPath(new URL("./ui/assets", import.meta.url));
+const EVENT_REFRESH_MS = 1000;
+const DASHBOARD_ASSETS: Record<string, { file: string; type: string }> = {
+  "/assets/dashboard.css": {
+    file: "dashboard.css",
+    type: "text/css; charset=utf-8",
+  },
+  "/assets/dashboard.js": {
+    file: "dashboard.js",
+    type: "text/javascript; charset=utf-8",
+  },
+};
 
 export class DashboardBindError extends Error {
   readonly code = "invalid_bind_host";
@@ -65,9 +82,26 @@ async function handleRequest(
   response: ServerResponse,
   readSnapshot: SnapshotReader,
 ): Promise<void> {
-  const path = request.url ?? "/";
   if (request.method !== "GET") {
     writeJson(response, 405, { error: "method_not_allowed" });
+    return;
+  }
+  await routeGet(request, response, readSnapshot);
+}
+
+async function routeGet(
+  request: IncomingMessage,
+  response: ServerResponse,
+  readSnapshot: SnapshotReader,
+): Promise<void> {
+  const path = requestPath(request);
+  if (path === "/") {
+    await writeDashboardPage(response, readSnapshot);
+    return;
+  }
+  if (path === "/favicon.ico") {
+    response.writeHead(204);
+    response.end();
     return;
   }
   if (path === "/api/snapshot") {
@@ -75,10 +109,49 @@ async function handleRequest(
     return;
   }
   if (path === "/api/events") {
-    await writeEvents(response, readSnapshot);
+    await writeEvents(request, response, readSnapshot);
+    return;
+  }
+  if (await writeDashboardAsset(path, response)) {
     return;
   }
   writeJson(response, 404, { error: "not_found" });
+}
+
+function requestPath(request: IncomingMessage): string {
+  const raw = request.url ?? "/";
+  const query = raw.indexOf("?");
+  return query === -1 ? raw : raw.slice(0, query);
+}
+
+async function writeDashboardPage(
+  response: ServerResponse,
+  readSnapshot: SnapshotReader,
+): Promise<void> {
+  try {
+    await readSnapshot();
+    writeHtml(response, renderDashboardPage());
+  } catch {
+    writeJson(response, 500, { error: "snapshot_failed" });
+  }
+}
+
+async function writeDashboardAsset(
+  path: string,
+  response: ServerResponse,
+): Promise<boolean> {
+  const asset = DASHBOARD_ASSETS[path];
+  if (asset === undefined) {
+    return false;
+  }
+  const body = await readFile(join(ASSET_ROOT, asset.file));
+  response.writeHead(200, {
+    "Content-Type": asset.type,
+    "Content-Length": body.byteLength,
+    "Cache-Control": "no-store",
+  });
+  response.end(body);
+  return true;
 }
 
 async function writeSnapshot(
@@ -93,6 +166,7 @@ async function writeSnapshot(
 }
 
 async function writeEvents(
+  request: IncomingMessage,
   response: ServerResponse,
   readSnapshot: SnapshotReader,
 ): Promise<void> {
@@ -101,15 +175,51 @@ async function writeEvents(
     "Cache-Control": "no-cache",
     Connection: "keep-alive",
   });
+  const sent = await pushMetricsEvent(response, readSnapshot);
+  if (!sent) {
+    return;
+  }
+  scheduleMetricsRefresh(request, response, readSnapshot);
+}
+
+async function pushMetricsEvent(
+  response: ServerResponse,
+  readSnapshot: SnapshotReader,
+): Promise<boolean> {
   try {
     const snapshot = await readSnapshot();
     response.write(`event: metrics\ndata: ${JSON.stringify(snapshot)}\n\n`);
+    return true;
   } catch {
     response.write(
       `event: error\ndata: ${JSON.stringify({ error: "snapshot_failed" })}\n\n`,
     );
     response.end();
+    return false;
   }
+}
+
+function scheduleMetricsRefresh(
+  request: IncomingMessage,
+  response: ServerResponse,
+  readSnapshot: SnapshotReader,
+): void {
+  const timer = setInterval(() => {
+    void pushMetricsEvent(response, readSnapshot);
+  }, EVENT_REFRESH_MS);
+  request.on("close", () => {
+    clearInterval(timer);
+  });
+}
+
+function writeHtml(response: ServerResponse, html: string): void {
+  response.writeHead(200, {
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Length": Buffer.byteLength(html),
+    "Content-Security-Policy": "default-src 'self'",
+    "Cache-Control": "no-store",
+  });
+  response.end(html);
 }
 
 function writeJson(response: ServerResponse, status: number, body: unknown): void {
