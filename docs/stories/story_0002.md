@@ -2,10 +2,10 @@
 story_id: story_0002
 prd_ref: prd_0001
 title: Load TokenPulse configuration
-status: draft
+status: completed
 story_points: 3
 depends_on: []
-wave: 0
+sprint: 0
 ---
 
 # Load TokenPulse configuration
@@ -18,18 +18,18 @@ As the owner, I need one validated config file, so that storage, dashboard bind,
 
 ### Happy cases
 
-- [ ] Missing config file loads the locked defaults, including `dashboard.host = 127.0.0.1` and `privacy.store_raw_prompts = false`.
-- [ ] Environment variables override file values for `TOKENPULSE_DB_URL` and `TOKENPULSE_DB_AUTH_TOKEN`.
+- [x] Missing config file loads the locked defaults, including `dashboard.host = 127.0.0.1` and `privacy.store_raw_prompts = false`.
+- [x] Environment variables override file values for `TOKENPULSE_DB_URL` and `TOKENPULSE_DB_AUTH_TOKEN`.
 
 ### Unhappy cases
 
-- [ ] `dashboard.host` other than `127.0.0.1` fails validation.
-- [ ] `privacy.store_raw_prompts: true` fails validation in v0.1.
+- [x] `dashboard.host` other than `127.0.0.1` fails validation.
+- [x] `privacy.store_raw_prompts: true` fails validation in v0.1.
 
 ### Safeguarding fail points
 
-- [ ] `~/.tokenpulse/.env` is ignored unless its mode is `0600`.
-- [ ] Config load never prints secret values.
+- [x] `~/.tokenpulse/.env` is ignored unless its mode is `0600`.
+- [x] Config load never prints secret values.
 
 ## Outputs and owned paths
 
@@ -45,7 +45,7 @@ As the owner, I need one validated config file, so that storage, dashboard bind,
 
 ## Completion duration tracking
 
-- started_at:
-- completed_at:
-- actual_duration:
-- actual_vs_estimated:
+- started_at: 2026-12-26T05:08:10Z
+- completed_at: 2026-12-26T05:09:00Z
+- actual_duration: PT50S
+- actual_vs_estimated: 3 story points; measured PT50S

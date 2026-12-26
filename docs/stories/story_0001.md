@@ -2,10 +2,10 @@
 story_id: story_0001
 prd_ref: prd_0001
 title: SQLite and Turso schema client
-status: draft
+status: completed
 story_points: 5
 depends_on: []
-wave: 0
+sprint: 0
 ---
 
 # SQLite and Turso schema client
@@ -18,18 +18,18 @@ As the owner, I need a queryable metrics store, so that every later surface read
 
 ### Happy cases
 
-- [ ] Opening a local SQLite path creates `sessions`, `agent_runs`, `token_usage`, `mcp_calls`, and `skill_usages` with the locked columns and indexes.
-- [ ] When `TOKENPULSE_DB_URL` is set and Turso is enabled, the same schema applies through `@libsql/client`.
+- [x] Opening a local SQLite path creates `sessions`, `agent_runs`, `token_usage`, `mcp_calls`, and `skill_usages` with the locked columns and indexes.
+- [x] When `TOKENPULSE_DB_URL` is set and Turso is enabled, the same schema applies through `@libsql/client`.
 
 ### Unhappy cases
 
-- [ ] A missing parent `session_id` rejects an `agent_runs` insert.
-- [ ] Turso enabled without `TOKENPULSE_DB_URL` fails startup with a named config error.
+- [x] A missing parent `session_id` rejects an `agent_runs` insert.
+- [x] Turso enabled without `TOKENPULSE_DB_URL` fails startup with a named config error.
 
 ### Safeguarding fail points
 
-- [ ] Schema contains no prompt, code, cookie, or credential columns.
-- [ ] A failed migration leaves the previous schema intact.
+- [x] Schema contains no prompt, code, cookie, or credential columns.
+- [x] A failed migration leaves the previous schema intact.
 
 ## Outputs and owned paths
 
@@ -47,7 +47,7 @@ As the owner, I need a queryable metrics store, so that every later surface read
 
 ## Completion duration tracking
 
-- started_at:
-- completed_at:
-- actual_duration:
-- actual_vs_estimated:
+- started_at: 2026-12-26T05:07:12Z
+- completed_at: 2026-12-26T05:08:09Z
+- actual_duration: PT57S
+- actual_vs_estimated: 5 story points; measured PT57S
