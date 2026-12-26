@@ -32,4 +32,26 @@ export default tseslint.config(
       "@typescript-eslint/ban-ts-comment": "error",
     },
   },
+  {
+    files: ["src/dashboard/ui/assets/dashboard.js"],
+    extends: [tseslint.configs.disableTypeChecked],
+    languageOptions: {
+      parserOptions: {
+        projectService: false,
+        project: false,
+      },
+      globals: {
+        Date: "readonly",
+        EventSource: "readonly",
+        HTMLCanvasElement: "readonly",
+        JSON: "readonly",
+        Math: "readonly",
+        Number: "readonly",
+        document: "readonly",
+        fetch: "readonly",
+        location: "readonly",
+        window: "readonly",
+      },
+    },
+  },
 );
