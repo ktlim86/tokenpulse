@@ -6,7 +6,7 @@ status: draft
 story_points: 3
 depends_on:
   - story_0004
-wave: 1
+sprint: 1
 ---
 
 # Exact and estimated token fields

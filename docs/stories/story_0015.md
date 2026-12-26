@@ -7,7 +7,7 @@ story_points: 5
 depends_on:
   - story_0001
   - story_0005
-wave: 3
+sprint: 3
 ---
 
 # Grok Bot MCP metrics server

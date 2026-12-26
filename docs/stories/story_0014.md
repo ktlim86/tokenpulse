@@ -8,7 +8,7 @@ depends_on:
   - story_0001
   - story_0005
   - story_0010
-wave: 3
+sprint: 3
 ---
 
 # Dashboard HTTP and SSE API

@@ -7,7 +7,7 @@ story_points: 3
 depends_on:
   - story_0005
   - story_0012
-wave: 3
+sprint: 3
 ---
 
 # Native status line scripts
