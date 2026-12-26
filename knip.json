@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["src/version.ts"],
+  "project": ["src/**/*.ts"],
+  "ignoreDependencies": ["@libsql/client", "@modelcontextprotocol/sdk", "zod", "tsx"]
+}

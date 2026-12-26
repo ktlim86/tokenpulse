@@ -1,0 +1,53 @@
+---
+story_id: story_0016
+prd_ref: prd_0001
+title: Local web dashboard UI
+status: draft
+story_points: 8
+depends_on:
+  - story_0014
+wave: 4
+---
+
+# Local web dashboard UI
+
+## User or business value
+
+As the owner, I need a local page with live subagent count, ticking durations, a concurrency chart, and token breakdowns, so that I can see where spend goes.
+
+## Acceptance criteria
+
+### Happy cases
+
+- [ ] The page shows live parallel subagent count and ticking durations from Server-Sent Events.
+- [ ] The page shows a concurrency time-series chart and per-agent, thinking, MCP, and skill token breakdowns.
+
+### Unhappy cases
+
+- [ ] An empty database shows an empty state, not a blank page.
+- [ ] An SSE error shows a visible reconnect message.
+
+### Safeguarding fail points
+
+- [ ] The page loads only from `127.0.0.1`.
+- [ ] The page never renders prompt or code text.
+
+## Outputs and owned paths
+
+- outputs: dashboard HTML, CSS, and browser script
+- owned_paths:
+  - `src/dashboard/ui/page.ts`
+  - `src/dashboard/ui/page.test.ts`
+  - `src/dashboard/ui/assets/dashboard.css`
+  - `src/dashboard/ui/assets/dashboard.js`
+
+## Verify command
+
+`verify_cmd`: `npm run test:unit -- src/dashboard/ui/page.test.ts`
+
+## Completion duration tracking
+
+- started_at:
+- completed_at:
+- actual_duration:
+- actual_vs_estimated:

@@ -1,0 +1,10 @@
+# A human owner must review changes to these paths.
+.github/workflows/          @ktlim86
+.github/CODEOWNERS          @ktlim86
+eslint.config.js            @ktlim86
+eslint.config.mjs           @ktlim86
+tsconfig.json               @ktlim86
+.pre-commit-config.yaml     @ktlim86
+scripts/check_engineering_guardrails.py @ktlim86
+guardrail-waivers.json      @ktlim86
+**/migrations/**            @ktlim86

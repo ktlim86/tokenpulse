@@ -155,3 +155,9 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# TokenPulse local state and generated reports
+.tokenpulse/
+playwright-report/
+test-results/
+dist/
