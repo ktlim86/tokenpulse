@@ -41,11 +41,11 @@ As the owner, I need Grok Build hooks, OpenTelemetry, and transcripts parsed int
 - outputs: Grok Build adapter
 - owned_paths:
   - `src/adapters/grok_build.ts`
-  - `src/adapters/grok_build.test.ts`
+  - `tests/adapters/grok_build.test.ts`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/adapters/grok_build.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/adapters/grok_build.test.ts`
 
 ## Completion duration tracking
 

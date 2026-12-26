@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { TokenNormalizeError, normalizeTokenFields } from "./normalize.js";
+import {
+  TokenNormalizeError,
+  normalizeTokenFields,
+} from "../../src/tokens/normalize.js";
 
 describe("normalizeTokenFields exact counts", () => {
   it("keeps matching est fields NULL when exact provider counts are present", () => {

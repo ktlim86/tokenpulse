@@ -3,8 +3,9 @@
 
 Checks:
   (a) banned generic, numbered, or ticket-named test files
-  (b) one-to-one source-to-test mirroring for unit tests
+  (b) one-to-one source-to-test mirroring for unit tests under tests/
   (c) each unit test file imports the production module it mirrors
+  (g) TypeScript unit tests must not live inside src/
   (d) banned suppression pragmas, shortcut markers, and silent error swallowing
   (e) banned arbitrary waits and numbered names in user interface specs
   (f) with --base --refactor: no deleted assertions, no skipped tests, and
@@ -204,7 +205,16 @@ def is_unit_ts_test(path: Path) -> bool:
         return False
     if ".test." not in path.name:
         return False
+    if "tests" not in path.parts:
+        return False
     return not any(part in NON_UNIT_DIR_NAMES for part in path.parts)
+
+
+def is_src_ts_test_file(path: Path) -> bool:
+    if "src" not in path.parts:
+        return False
+    name = path.name
+    return name.endswith((".test.ts", ".spec.ts", ".test.tsx", ".spec.tsx"))
 
 
 def source_roots() -> list[Path]:
@@ -247,7 +257,10 @@ def mirrored_ts_source(test_path: Path) -> Path:
 
 
 def mirrored_ts_test(source_path: Path) -> Path:
-    return source_path.with_name(source_path.stem + ".test" + source_path.suffix)
+    relative = source_path.relative_to(ROOT / "src")
+    return (ROOT / "tests" / relative).with_name(
+        source_path.stem + ".test" + source_path.suffix
+    )
 
 
 def module_names_for(source: Path) -> set[str]:
@@ -567,6 +580,14 @@ def check_python_unit_mirrors(files: list[Path]) -> list[str]:
     return findings
 
 
+def check_src_ts_tests_forbidden(files: list[Path]) -> list[str]:
+    findings: list[str] = []
+    for path in files:
+        if is_src_ts_test_file(path):
+            findings.append(f"{rel(path)}: TypeScript tests must live under tests/, not src/")
+    return findings
+
+
 def check_ts_unit_mirrors(files: list[Path]) -> list[str]:
     findings: list[str] = []
     for path in files:
@@ -582,7 +603,7 @@ def check_ts_unit_mirrors(files: list[Path]) -> list[str]:
         if not source.is_file():
             findings.append(
                 f"{rel(path)}: no mirrored production module "
-                f"(expected {source.name} beside this test)"
+                f"(expected {source.relative_to(ROOT).as_posix()})"
             )
             continue
         imported = ts_imported_modules(path.read_text(encoding="utf-8"))
@@ -639,6 +660,7 @@ def main() -> int:
     files = iter_files()
     waivers, findings = load_waivers()
     findings.extend(check_banned_test_names(files))
+    findings.extend(check_src_ts_tests_forbidden(files))
     findings.extend(check_python_unit_mirrors(files))
     findings.extend(check_ts_unit_mirrors(files))
     findings.extend(check_source_bans(files, waivers))

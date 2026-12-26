@@ -2,7 +2,7 @@ import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DEFAULT_CONFIG, loadConfig } from "./load.js";
+import { DEFAULT_CONFIG, loadConfig } from "../../src/config/load.js";
 
 const tempDirs: string[] = [];
 

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { claudeCodeAdapter } from "./claude_code.js";
+import { claudeCodeAdapter } from "../../src/adapters/claude_code.js";
 
 describe("claudeCodeAdapter hooks", () => {
   it("turns a documented SubagentStart hook into a subagent_start event", () => {
@@ -102,7 +102,10 @@ describe("claudeCodeAdapter skills and tools list", () => {
 
 describe("claudeCodeAdapter safeguarding", () => {
   it("never reads Claude credential files or session cookies", () => {
-    const source = readFileSync(new URL("./claude_code.ts", import.meta.url), "utf8");
+    const source = readFileSync(
+      new URL("../../src/adapters/claude_code.ts", import.meta.url),
+      "utf8",
+    );
     expect(source).not.toMatch(/credentials|cookie|oauth|\.claude\.json/i);
   });
 

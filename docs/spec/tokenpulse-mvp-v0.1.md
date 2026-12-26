@@ -355,7 +355,7 @@ No TokenPulse runtime artifact exists yet beyond the init sanity module. Every p
 | Ingest throughput          | unknown until measured on real artifact                   | `npm run bench:ingest` after `build` adds that script                                         |
 | Dedup correctness          | 100% of fixture duplicate pairs collapse to one row       | `npm run test:integration -- tests/integration/hook_dedup.test.ts` after that file exists     |
 | Dashboard bind address     | `127.0.0.1` only                                          | `npm run test:integration -- tests/integration/dashboard_bind.test.ts` after that file exists |
-| Privacy default            | `store_raw_prompts` false and no prompt columns in schema | `npm run test:unit -- src/privacy/redact.test.ts` after that file exists                      |
+| Privacy default            | `store_raw_prompts` false and no prompt columns in schema | `npm run test:unit -- tests/privacy/redact.test.ts` after that file exists                    |
 | Init unit sanity           | current `getVersion` test passes                          | `npm run test:unit`                                                                           |
 
 ## Official sources used

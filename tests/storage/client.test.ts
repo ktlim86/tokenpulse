@@ -2,8 +2,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { listTableColumns } from "./schema.js";
-import { StorageConfigError, openStorage } from "./client.js";
+import { listTableColumns } from "../../src/storage/schema.js";
+import { StorageConfigError, openStorage } from "../../src/storage/client.js";
 
 const tempDirs: string[] = [];
 

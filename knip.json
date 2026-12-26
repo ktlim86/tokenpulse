@@ -12,8 +12,13 @@
     "src/adapters/payload.ts",
     "src/adapters/grok_build.ts",
     "src/adapters/claude_code.ts",
-    "src/tokens/normalize.ts"
+    "src/tokens/normalize.ts",
+    "src/ingest/dedup.ts",
+    "src/runs/subagents.ts",
+    "src/ingest/failures.ts",
+    "src/storage/sync.ts",
+    "src/cli/main.ts"
   ],
-  "project": ["src/**/*.ts"],
+  "project": ["src/**/*.ts", "tests/**/*.ts"],
   "ignoreDependencies": ["@modelcontextprotocol/sdk", "tsx"]
 }

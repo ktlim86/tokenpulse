@@ -36,11 +36,11 @@ As the owner, I need ingest to drop prompt and secret text, so that the metrics 
 - outputs: privacy redaction helper
 - owned_paths:
   - `src/privacy/redact.ts`
-  - `src/privacy/redact.test.ts`
+  - `tests/privacy/redact.test.ts`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/privacy/redact.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/privacy/redact.test.ts`
 
 ## Completion duration tracking
 

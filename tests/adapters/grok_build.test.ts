@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { grokBuildAdapter } from "./grok_build.js";
+import { grokBuildAdapter } from "../../src/adapters/grok_build.js";
 
 const SESSION = {
   hookEventName: "subagent_start",
@@ -110,7 +110,10 @@ describe("grokBuildAdapter transcripts and safeguarding", () => {
   });
 
   it("never reads Grok credential files", () => {
-    const source = readFileSync(new URL("./grok_build.ts", import.meta.url), "utf8");
+    const source = readFileSync(
+      new URL("../../src/adapters/grok_build.ts", import.meta.url),
+      "utf8",
+    );
     expect(source).not.toMatch(/auth\.json|credentials|cookie|oauth/i);
     expect(grokBuildAdapter.parseHook({ sessionId: "sess-g" })).toEqual([]);
   });

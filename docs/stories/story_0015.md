@@ -38,11 +38,11 @@ As Grok Bot, I need MCP tools for live snapshots, historical queries, and Cloud 
 - outputs: MCP server
 - owned_paths:
   - `src/mcp/server.ts`
-  - `src/mcp/server.test.ts`
+  - `tests/mcp/server.test.ts`
 
 ## Verify command
 
-`verify_cmd`: `npm run test:unit -- src/mcp/server.test.ts`
+`verify_cmd`: `npm run test:unit -- tests/mcp/server.test.ts`
 
 ## Completion duration tracking
 
