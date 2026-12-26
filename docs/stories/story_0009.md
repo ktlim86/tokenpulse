@@ -8,7 +8,7 @@ depends_on:
   - story_0005
   - story_0006
   - story_0007
-wave: 2
+sprint: 2
 ---
 
 # Deduplicate Grok and Claude hooks

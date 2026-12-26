@@ -1,0 +1,22 @@
+{
+  "storage": {
+    "sqlite_path": "~/.tokenpulse/tokenpulse.db",
+    "turso_enabled": false
+  },
+  "dashboard": {
+    "host": "127.0.0.1",
+    "port": 8787
+  },
+  "privacy": {
+    "store_raw_prompts": false
+  },
+  "ingest": {
+    "dedup_window_ms": 2000,
+    "orphan_after_ms": 300000,
+    "jsonl_max_line_bytes": 1048576
+  },
+  "adapters": {
+    "grok-build": { "enabled": true },
+    "claude-code": { "enabled": true }
+  }
+}

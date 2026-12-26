@@ -6,7 +6,7 @@ status: draft
 story_points: 8
 depends_on:
   - story_0014
-wave: 4
+sprint: 4
 ---
 
 # Local web dashboard UI

@@ -7,7 +7,7 @@ story_points: 8
 depends_on:
   - story_0003
   - story_0004
-wave: 1
+sprint: 1
 ---
 
 # Grok Build adapter

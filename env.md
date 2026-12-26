@@ -58,7 +58,7 @@
 - Linter config file path: `eslint.config.js`
 - Formatter config file path: `.prettierrc.json`
 - Type-checker config file path: `tsconfig.json`
-- Strict complexity, length, dead-code, and duplicate-code rules recorded in: `eslint.config.js` (complexity 10, max 400 lines per file, max 40 lines per function, no empty catch, ban `@ts-comment`), `knip.json` (planned runtime packages `@libsql/client`, `@modelcontextprotocol/sdk`, and `zod`, plus `tsx`, are ignored until `build` imports them), and `jscpd` via `npx jscpd src`
+- Strict complexity, length, dead-code, and duplicate-code rules recorded in: `eslint.config.js` (complexity 10, max 400 lines per file, max 40 lines per function, no empty catch, ban `@ts-comment`), `knip.json` (`@libsql/client` and `zod` are imported by Sprint 0; `@modelcontextprotocol/sdk` and `tsx` stay ignored until later sprints import them), and `jscpd` via `npx jscpd src`
 - Mechanical engineering guardrail command: `python3 scripts/check_engineering_guardrails.py`
 - Pre-commit hook status: `.pre-commit-config.yaml` is committed. `pre-commit install` was not run in this sandbox because the `pre-commit` binary is not installed. Continuous integration remains the unbypassable gate.
 - Continuous integration (CI) workflow status: `.github/workflows/ci.yml` is committed
@@ -82,7 +82,7 @@
 
 - Host capability level: Grok Bot + Grok Build Cloud Agent with Git branches and sandbox shell
 - Coding path: `delegate-coding-cursor`
-- Parallel build path: separate feature branches or git worktrees per Feature Map wave
+- Parallel build path: separate feature branches or git worktrees per Feature Map sprint
 - Run and test path: `npm run check`
 
 ## Secrets hygiene

@@ -7,7 +7,7 @@ story_points: 5
 depends_on:
   - story_0001
   - story_0005
-wave: 2
+sprint: 2
 ---
 
 # Handle ingest and storage failures

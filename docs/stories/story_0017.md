@@ -6,7 +6,7 @@ status: draft
 story_points: 3
 depends_on:
   - story_0016
-wave: 5
+sprint: 5
 ---
 
 # Dashboard Playwright journey

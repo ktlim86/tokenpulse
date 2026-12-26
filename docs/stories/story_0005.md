@@ -8,7 +8,7 @@ depends_on:
   - story_0001
   - story_0002
   - story_0004
-wave: 1
+sprint: 1
 ---
 
 # Idempotent ingest writer

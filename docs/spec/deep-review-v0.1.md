@@ -20,8 +20,8 @@ The locked v0.1 specification, Product Requirements Document, story cards, and F
 - Ambiguous rules that a builder would have to guess
 - Double-counting from dual hooks and from OpenTelemetry plus transcripts
 - Schema gaps for MCP, skills, exact versus estimated tokens, and Cloud Agent runs
-- Overlapping `owned_paths` inside each wave
-- Feature Map cycles, wave totals, and critical path
+- Overlapping `owned_paths` inside each sprint
+- Feature Map cycles, sprint totals, and critical path
 - Terms of Use red lines
 - Missing failure modes
 
@@ -29,7 +29,7 @@ Mechanical Feature Map check on 2026-12-26:
 
 - overlapping `owned_paths`: none
 - cycles: none
-- wave totals match the sum of story points
+- sprint totals match the sum of story points
 - critical path story points: 31
 
 ## Issues found and fixed
@@ -39,7 +39,7 @@ Mechanical Feature Map check on 2026-12-26:
 3. **Major — Claude thinking-token wording.** The first spec mixed `est_output_tokens` with missing thinking counts. Fix: missing thinking counts leave `reasoning_tokens` `NULL`. `reasoning_source` is `exact` only when a provider reasoning count exists.
 4. **Major — MCP and skill ingest missing from adapter stories.** The schema had `mcp_calls` and `skill_usages`, but stories `story_0006` and `story_0007` did not require those events. Fix: added MCP, skill, and schema-overhead acceptance criteria. Story `story_0005` now writes those event kinds.
 5. **Major — snapshot omitted `remote_status`.** Failure handling required a degraded Turso flag that the snapshot JSON did not name. Fix: snapshot JSON now includes `remote_status`.
-6. **Minor — CLI hook command depended on ingest only.** `tokenpulse hook --adapter` needs both adapters. Fix: `story_0012` now depends on `story_0006` and `story_0007`. Wave stays 2.
+6. **Minor — CLI hook command depended on ingest only.** `tokenpulse hook --adapter` needs both adapters. Fix: `story_0012` now depends on `story_0006` and `story_0007`. Sprint stays 2.
 
 ## Remaining open items
 
