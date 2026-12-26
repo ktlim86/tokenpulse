@@ -130,9 +130,9 @@ stories:
       - src/ingest/dedup.test.ts
       - tests/integration/hook_dedup.test.ts
     verify_cmd: npm run test:unit -- src/ingest/dedup.test.ts && npm run test:integration -- tests/integration/hook_dedup.test.ts
-    started_at: null
-    completed_at: null
-    actual_duration: null
+    started_at: 2026-12-26T05:45:30Z
+    completed_at: 2026-12-26T05:46:01Z
+    actual_duration: PT31S
   story_0010:
     story_file: docs/stories/story_0010.md
     story_points: 5
@@ -145,9 +145,9 @@ stories:
       - src/runs/subagents.ts
       - src/runs/subagents.test.ts
     verify_cmd: npm run test:unit -- src/runs/subagents.test.ts
-    started_at: null
-    completed_at: null
-    actual_duration: null
+    started_at: 2026-12-26T05:46:04Z
+    completed_at: 2026-12-26T05:46:24Z
+    actual_duration: PT20S
   story_0011:
     story_file: docs/stories/story_0011.md
     story_points: 5
@@ -161,9 +161,9 @@ stories:
       - src/storage/sync.ts
       - src/storage/sync.test.ts
     verify_cmd: npm run test:unit -- src/ingest/failures.test.ts src/storage/sync.test.ts
-    started_at: null
-    completed_at: null
-    actual_duration: null
+    started_at: 2026-12-26T05:46:26Z
+    completed_at: 2026-12-26T05:46:58Z
+    actual_duration: PT32S
   story_0012:
     story_file: docs/stories/story_0012.md
     story_points: 5
@@ -177,9 +177,9 @@ stories:
       - src/cli/main.ts
       - src/cli/main.test.ts
     verify_cmd: npm run test:unit -- src/cli/main.test.ts
-    started_at: null
-    completed_at: null
-    actual_duration: null
+    started_at: 2026-12-26T05:46:58Z
+    completed_at: 2026-12-26T05:49:12Z
+    actual_duration: PT2M14S
   story_0013:
     story_file: docs/stories/story_0013.md
     story_points: 3
@@ -279,6 +279,9 @@ sprints:
       - story_0011
       - story_0012
     total_story_points: 20
+    started_at: 2026-12-26T05:45:14Z
+    completed_at: 2026-12-26T05:49:12Z
+    actual_duration: PT3M58S
   - sprint: 3
     stories:
       - story_0013

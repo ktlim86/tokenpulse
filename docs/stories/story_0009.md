@@ -2,7 +2,7 @@
 story_id: story_0009
 prd_ref: prd_0001
 title: Deduplicate Grok and Claude hooks
-status: draft
+status: completed
 story_points: 5
 depends_on:
   - story_0005
@@ -21,17 +21,17 @@ As the owner, I need `[compat.claude]` double fires collapsed, so that one tool 
 
 ### Happy cases
 
-- [ ] Two events with the same `tool_use_id` and event name inside `dedup_window_ms` produce one stored row.
-- [ ] Totals after the second event equal totals after the first.
+- [x] Two events with the same `tool_use_id` and event name inside `dedup_window_ms` produce one stored row.
+- [x] Totals after the second event equal totals after the first.
 
 ### Unhappy cases
 
-- [ ] Two events with different `tool_use_id` values both store.
-- [ ] Events outside the window both store.
+- [x] Two events with different `tool_use_id` values both store.
+- [x] Events outside the window both store.
 
 ### Safeguarding fail points
 
-- [ ] Dedup uses ids, event names, cwd, and time only. It does not compare prompt text.
+- [x] Dedup uses ids, event names, cwd, and time only. It does not compare prompt text.
 
 ## Outputs and owned paths
 
@@ -47,7 +47,7 @@ As the owner, I need `[compat.claude]` double fires collapsed, so that one tool 
 
 ## Completion duration tracking
 
-- started_at:
-- completed_at:
-- actual_duration:
-- actual_vs_estimated:
+- started_at: 2026-12-26T05:45:30Z
+- completed_at: 2026-12-26T05:46:01Z
+- actual_duration: PT31S
+- actual_vs_estimated: 5 story points; measured PT31S

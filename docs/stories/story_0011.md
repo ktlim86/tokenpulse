@@ -2,7 +2,7 @@
 story_id: story_0011
 prd_ref: prd_0001
 title: Handle ingest and storage failures
-status: draft
+status: completed
 story_points: 5
 depends_on:
   - story_0001
@@ -20,18 +20,18 @@ As the owner, I need bad lines, busy SQLite, and Turso timeouts to stay visible,
 
 ### Happy cases
 
-- [ ] A malformed JSONL line increments `rejected` and later valid lines still ingest.
-- [ ] A Turso timeout keeps local SQLite writes and marks snapshot `remote_status` as `degraded`.
+- [x] A malformed JSONL line increments `rejected` and later valid lines still ingest.
+- [x] A Turso timeout keeps local SQLite writes and marks snapshot `remote_status` as `degraded`.
 
 ### Unhappy cases
 
-- [ ] A line longer than `jsonl_max_line_bytes` is rejected without parse.
-- [ ] SQLite busy after the retry budget returns a visible ingest error.
+- [x] A line longer than `jsonl_max_line_bytes` is rejected without parse.
+- [x] SQLite busy after the retry budget returns a visible ingest error.
 
 ### Safeguarding fail points
 
-- [ ] Failure logs contain no prompt text.
-- [ ] Status-line reads still succeed from local SQLite while Turso is degraded.
+- [x] Failure logs contain no prompt text.
+- [x] Status-line reads still succeed from local SQLite while Turso is degraded.
 
 ## Outputs and owned paths
 
@@ -48,7 +48,7 @@ As the owner, I need bad lines, busy SQLite, and Turso timeouts to stay visible,
 
 ## Completion duration tracking
 
-- started_at:
-- completed_at:
-- actual_duration:
-- actual_vs_estimated:
+- started_at: 2026-12-26T05:46:26Z
+- completed_at: 2026-12-26T05:46:58Z
+- actual_duration: PT32S
+- actual_vs_estimated: 5 story points; measured PT32S
