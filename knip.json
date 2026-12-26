@@ -17,8 +17,13 @@
     "src/runs/subagents.ts",
     "src/ingest/failures.ts",
     "src/storage/sync.ts",
-    "src/cli/main.ts"
+    "src/cli/main.ts",
+    "src/statusline/render.ts",
+    "src/dashboard/snapshot.ts",
+    "src/dashboard/server.ts",
+    "src/mcp/server.ts",
+    "src/cli/runtime.ts"
   ],
   "project": ["src/**/*.ts", "tests/**/*.ts"],
-  "ignoreDependencies": ["@modelcontextprotocol/sdk", "tsx"]
+  "ignoreDependencies": ["tsx"]
 }
