@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+import { realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -43,6 +45,25 @@ tokenpulse hook --adapter <id>
 `;
 
 const registry = createRegistry([grokBuildAdapter, claudeCodeAdapter]);
+const stdinCommands = new Set(["ingest", "hook", "status-line", "statusLine"]);
+
+/** Return whether this CLI command consumes process stdin before dispatch. */
+export function commandReadsStdin(argv: string[]): boolean {
+  const command = argv[0] ?? "--help";
+  return stdinCommands.has(command);
+}
+
+/** Return whether argv[1] is this module, including an npm bin symlink. */
+export function isProcessEntry(entry: string): boolean {
+  if (import.meta.url === pathToFileURL(entry).href) {
+    return true;
+  }
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(entry)).href;
+  } catch {
+    return false;
+  }
+}
 
 /** Run one TokenPulse CLI command and return a process exit code. */
 export async function runCli(argv: string[], options: CliOptions): Promise<number> {
@@ -315,9 +336,10 @@ async function readStdin(): Promise<string> {
 }
 
 const entry = process.argv[1];
-if (entry !== undefined && import.meta.url === pathToFileURL(entry).href) {
-  const stdin = await readStdin();
-  const code = await runCli(process.argv.slice(2), {
+if (entry !== undefined && isProcessEntry(entry)) {
+  const argv = process.argv.slice(2);
+  const stdin = commandReadsStdin(argv) ? await readStdin() : "";
+  const code = await runCli(argv, {
     io: { stdin, stdout: process.stdout, stderr: process.stderr },
   });
   process.exit(code);

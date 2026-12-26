@@ -4,10 +4,14 @@
   "description": "Track coding-agent token usage, thinking tokens, parallel subagent runs, MCP tool calls, and SKILL.md usage.",
   "license": "MIT",
   "type": "module",
+  "bin": {
+    "tokenpulse": "./dist/cli/main.js"
+  },
   "engines": {
     "node": ">=22"
   },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
