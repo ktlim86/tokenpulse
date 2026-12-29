@@ -234,6 +234,10 @@ def mirrored_python_sources(test_path: Path) -> list[Path]:
     else:
         inner_parent = test_path.parent.relative_to(ROOT)
     candidates: list[Path] = []
+    sibling = test_path.with_name(f"{stem}.py")
+    if sibling != test_path:
+        candidates.append(sibling)
+        candidates.append(test_path.parent / stem / "__init__.py")
     for root in source_roots():
         candidates.append(root / inner_parent / f"{stem}.py")
         candidates.append(root / inner_parent / stem / "__init__.py")
@@ -572,6 +576,8 @@ def check_python_unit_mirrors(files: list[Path]) -> list[str]:
         expected: set[str] = set()
         for source in sources:
             expected.update(module_names_for(source))
+            if source.parent == path.parent:
+                expected.add(source.stem if source.name != "__init__.py" else source.parent.name)
         if not imports_unit(imported, expected):
             findings.append(
                 f"{rel(path)}: does not import mirrored unit under test "
