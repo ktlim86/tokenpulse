@@ -59,6 +59,8 @@ jobs:
         run: npm run test:unit
       - name: Integration tests
         run: npm run test:integration
+      - name: Release script tests
+        run: python3 -m unittest tests.test_release_on_version_change -v
 
   security:
     runs-on: ubuntu-latest

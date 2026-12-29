@@ -1,0 +1,1 @@
+../.github/scripts/release_on_version_change.py
